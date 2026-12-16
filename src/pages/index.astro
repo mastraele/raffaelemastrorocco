@@ -10,6 +10,9 @@ import { profile } from '../data/site';
   try { if (sessionStorage.getItem('rm-intro') === '1') location.replace('home.html'); else sessionStorage.setItem('rm-intro', '1'); } catch {}
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <title>{profile.name} · {profile.role}</title>
 <meta name="claude:search" content="Entry page of a personal academic website: a full-screen deep green field with a large RM monogram, the researcher's name and role in the bottom corner and an Enter link that opens the home page." />
 <meta name="description" content={profile.intro} />
