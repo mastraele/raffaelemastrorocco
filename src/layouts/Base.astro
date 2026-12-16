@@ -1,0 +1,88 @@
+---
+import { profile } from '../data/site';
+import '../styles/box.css';
+interface Props { title?: string; page: string }
+const { title, page } = Astro.props;
+const nav = [['home', 'Home'], ['research', 'Research'], ['publications', 'Publications'], ['teaching', 'Teaching'], ['cv', 'CV'], ['contacts', 'Contacts']];
+const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name} · ${profile.role}`;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{fullTitle}</title>
+<meta name="claude:search" content="Multi-page personal academic website for a postdoctoral researcher in European security. Opens on a full-screen monogram intro with an Enter link, then an index of a home page with the name, a portrait and numbered full-width green panels (who am I, research, background, news slider), plus Research, Publications, Teaching, CV and Contacts pages. Bold grotesque type in deep forest green on warm off-white." />
+<meta name="description" content={profile.intro} />
+<script is:inline>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<style is:global>
+:root{color-scheme:light;--bg:#f7f5f0;--g:#143524;--g2:#0d2619;--g3:#1b4430;--txt:#1f2a24;--paper:#f7f5f0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:500 16px/1.55 'Inter Tight',system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh;-webkit-font-smoothing:antialiased}
+main{flex:1}
+a{color:var(--g)}
+.wrap{padding-left:clamp(16px,3vw,32px);padding-right:clamp(16px,3vw,32px)}
+.up{text-transform:uppercase;font-size:12.5px;font-weight:600;letter-spacing:.01em;line-height:1.35}
+.mono{font-weight:800;letter-spacing:-.06em;line-height:.8;color:var(--g)}
+.big{font-weight:800;text-transform:uppercase;letter-spacing:-.045em;line-height:.86;color:var(--g);margin:0;font-size:clamp(56px,11vw,150px)}
+:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+
+.hd{display:flex;align-items:center;gap:14px;padding-top:18px;padding-bottom:18px;position:sticky;top:0;background:var(--bg);z-index:10}
+.hd .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--g);margin-right:auto}
+.hd .logo .mono{font-size:30px}
+.hd nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px clamp(12px,2vw,26px)}
+.role{font-family:'EB Garamond',Garamond,serif;font-size:17px;font-weight:400;line-height:1.1;text-transform:none;letter-spacing:0}
+.hd nav a{text-decoration:none;color:var(--g);padding:10px 0;border-bottom:2px solid transparent}
+.hd nav a[aria-current]{border-color:var(--g)}
+.nm{line-height:1.1}
+@media(max-width:760px){.hd{flex-wrap:wrap;position:static}.hd nav{justify-content:flex-start;width:100%}}
+
+.ft{display:flex;flex-wrap:wrap;align-items:center;gap:16px 48px;padding-top:56px;padding-bottom:28px;color:var(--g)}
+.ft .mono{font-size:30px}
+.ft a{color:inherit;text-decoration:none}
+
+.rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.js .reveal{opacity:0;transform:translateY(60px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<slot name="before" />
+<header class="hd wrap">
+  <a class="logo" href="home.html" aria-label="Home">
+    <span class="mono">RM</span>
+    <span class="nm"><span class="up">{profile.name}</span><br /><span class="role">{profile.role}</span></span>
+  </a>
+  <nav aria-label="Main">
+    {nav.map(([id, l]) => <a class="up" href={`${id}.html`} aria-current={id === page ? 'page' : undefined}>{l}</a>)}
+  </nav>
+</header>
+<main><slot /></main>
+<footer class="ft wrap">
+  <span class="mono">RM</span>
+  <span class="nm"><span class="up">{profile.name}</span><br /><span class="role">{profile.role}</span></span>
+  <span class="up"><span class="js-mail" data-u={profile.email[0]} data-d={profile.email[1]}>{profile.email[0]} [at] {profile.email[1]}</span><br />Leiden University, The Hague</span>
+  <span class="up">© {new Date().getFullYear()}</span>
+</footer>
+<script is:inline>
+{
+  // sezioni che compaiono scorrendo
+  const els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+    els.forEach((el) => io.observe(el));
+  } else els.forEach((el) => el.classList.add('in'));
+  for (const m of document.querySelectorAll('.js-mail')) {
+    const addr = m.dataset.u + '@' + m.dataset.d, a = document.createElement('a');
+    a.href = 'mailto:' + addr; a.textContent = addr; m.replaceChildren(a);
+  }
+}
+</script>
+</body>
+</html>

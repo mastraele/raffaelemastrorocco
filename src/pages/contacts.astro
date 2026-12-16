@@ -1,0 +1,11 @@
+---
+import Page from '../components/Page.astro';
+import { profile } from '../data/site';
+---
+<Page page="contacts" label="Contacts" title="Raffaele<br/>Mastrorocco">
+  <p class="role" style="color:var(--g);font-size:21px;margin-bottom:28px">{profile.role} · Leiden University</p>
+  <p style="font-size:22px;font-weight:600"><span class="js-mail" data-u={profile.email[0]} data-d={profile.email[1]}>{profile.email[0]} [at] {profile.email[1]}</span></p>
+  <p>Institute of Security and Global Affairs, Faculty of Governance and Global Affairs, Leiden University, The Hague.</p>
+  <h2>Elsewhere</h2>
+  <div class="links">{profile.links.map((l) => <a href={l.href}>{l.label} ↗</a>)}<a href={profile.spotify}>Spotify ↗</a></div>
+</Page>

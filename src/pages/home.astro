@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile, news } from '../data/site';
+
+// Testi presi dalla home page del sito attuale
+const facts = [
+  ['Current position', 'Postdoctoral Researcher'],
+  ['Research group', 'Diplomacy and Global Affairs'],
+  ['Institute', 'Institute of Security and Global Affairs'],
+  ['Faculty', 'Faculty of Governance and Global Affairs'],
+  ['University', 'Leiden University, Den Haag Campus'],
+  ['Formerly', 'EUI · Johns Hopkins SAIS Europe (Bologna)'],
+];
+const interests = ['International Politics of the Far Right', 'European and International Security', 'Party Politics and Foreign and Security Policy', 'all things Multilateralism.'];
+---
+<Base page="home">
+  <div class="wrap">
+    <p class="role kick rise">Postdoctoral Researcher · Leiden University</p>
+    <h1 class="big rise" style="animation-delay:60ms">Raffaele<br />Mastrorocco</h1>
+    <img class="photo rise" style="animation-delay:120ms" src="photo.jpg" alt="Portrait of Raffaele Mastrorocco" width="1600" height="900" />
+
+    <article class="reveal sq">
+      <div class="row"><h2 class="name"><span class="up num">N° 01</span>Who am I</h2></div>
+      <div class="panel">
+        <p>I am a Postdoc at the research group Diplomacy and Global Affairs (ISGA, FGGA) at Leiden University, The Hague Campus.</p>
+        <p>I have just completed my PhD at the European University Institute (EUI) at the Department of Political and Social Sciences (SPS).</p>
+        <dl class="facts">{facts.map(([k, v]) => <div><dt class="up">{k}</dt><dd>{v}</dd></div>)}</dl>
+      </div>
+    </article>
+
+    <article class="reveal sq lt">
+      <div class="row"><h2 class="name"><span class="up num">N° 02</span>What do I research</h2><a href="research.html">Research ↗</a></div>
+      <div class="panel">
+        <p>I study the changes in patterns and trends in European security derived from the emergence and election of far-right parties in democratic electoral regimes.</p>
+        <p>My PhD thesis examined these dynamics within the Italian context. Drawing on in-depth case studies from Italian governments between 2013 and 2025, I examine the diverse forms of far-right influence in the EU (CSDP) and NATO.</p>
+        <p>More broadly, I am interested in:</p>
+        <ul class="ints">{interests.map((i) => <li>{i}</li>)}</ul>
+      </div>
+    </article>
+
+    <article class="reveal sq">
+      <div class="row"><h2 class="name"><span class="up num">N° 03</span>Where was I before</h2><a href="cv.html">CV ↗</a></div>
+      <div class="panel">
+        <p>Before joining Leiden University, I was involved as a Research Assistant with Anastasia Prokhorova for Prof. Dr. Stephanie C. Hofmann in a project on ad-hoc coalitions and crisis responses in global politics, ADHOCISM.</p>
+        <p>I was also a Research Assistant at Johns Hopkins SAIS, working for Professor Nina Hall on her project about the far right in global environmental politics.</p>
+        <p>Besides these projects, I did some thinking about the future of EU enlargement in light of the Russian war against Ukraine. I also continue following the security dynamics in Central and South-Eastern Europe.</p>
+        <p>I have recently joined the academic board of the EUI Security Initiative.</p>
+        <p>Prior to my PhD, I obtained an MA from the College of Europe (Natolin), an MA from the University of Bologna (Forlì Campus), and a BA from the University of Florence.</p>
+      </div>
+    </article>
+
+    <article class="reveal sq lt">
+      <div class="row"><h2 class="name"><span class="up num">N° 04</span>News</h2><span class="cnt">1 / {news.length}</span></div>
+      <div class="panel slider">
+        <div class="track" tabindex="0" aria-label="News">
+          {news.map((n) => (
+            <div class="slide">
+              <span class="up k">{n.tag}</span>
+              <h3>{n.title}</h3>
+              <p>{n.text}</p>
+              <p class="lnk">{n.links.map((l) => <a href={l.href}>{l.label} ↗</a>)}</p>
+            </div>
+          ))}
+        </div>
+        <button class="arr prev" type="button" aria-label="Previous news">←</button>
+        <button class="arr next" type="button" aria-label="Next news">→</button>
+      </div>
+    </article>
+
+    <div class="outro reveal">
+      <p>You can learn more about my research interests and projects <a href="research.html">here</a>, or check my <a href="https://www.eui.eu/people?id=raffaele-mastrorocco">EUI profile</a> and <a href="cv.html">CV</a>.</p>
+      <p>Feel free to <a href="contacts.html">contact me</a> to discuss my research or <a href={profile.spotify}>question my music tastes</a>!</p>
+      <p class="prof">{profile.links.map((l) => <a class="up" href={l.href}>{l.label} ↗</a>)}</p>
+    </div>
+  </div>
+</Base>
+
+<style>
+.kick{color:var(--g);font-size:20px;margin:clamp(24px,5vw,56px) 0 10px}
+h1{margin:0 0 clamp(24px,4vw,40px);font-size:clamp(36px,11vw,150px)}
+.photo{display:block;width:100%;height:auto;margin-bottom:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:18px 24px;margin:32px 0 0;padding-top:24px;border-top:1px solid color-mix(in srgb,var(--paper) 25%,transparent)}
+.facts dt{opacity:.65;margin-bottom:4px}
+.facts dd{margin:0;font-family:'EB Garamond',serif;font-size:19px;line-height:1.25}
+.ints{margin:0;padding-left:1.1em;font-family:'EB Garamond',serif;font-style:italic;font-size:21px;line-height:1.5}
+.slider{position:relative;padding:0}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;padding:clamp(28px,5vw,56px) clamp(68px,9vw,110px);min-height:300px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.slide h3{margin:0;font-size:clamp(22px,2.6vw,32px);font-weight:600;line-height:1.15}
+.slide p{margin:0;max-width:62ch;opacity:.85}
+.lnk{display:flex;flex-direction:column;gap:4px;margin-top:6px!important}
+.k{opacity:.65}
+.arr{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border:0;background:var(--paper);color:var(--g);font:600 18px 'Inter Tight',sans-serif;cursor:pointer}
+.prev{left:12px}.next{right:12px}
+.outro{text-align:center;padding:40px 0 0;font-family:'EB Garamond',serif;font-size:21px}
+.outro p{margin:0 0 .5em}
+.prof{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-top:20px!important}
+.prof a{font-family:'Inter Tight',sans-serif;text-decoration:none}
+</style>
+
+<script is:inline>
+{
+  // news slider
+  const track = document.querySelector('.track'), cnt = document.querySelector('.cnt');
+  const n = track.children.length;
+  const idx = () => Math.round(track.scrollLeft / track.clientWidth);
+  const to = (i) => track.scrollTo({ left: ((i + n) % n) * track.clientWidth, behavior: 'smooth' });
+  document.querySelector('.prev').addEventListener('click', () => to(idx() - 1));
+  document.querySelector('.next').addEventListener('click', () => to(idx() + 1));
+  track.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') to(idx() - 1); if (e.key === 'ArrowRight') to(idx() + 1); });
+  track.addEventListener('scroll', () => { cnt.textContent = `${idx() + 1} / ${n}`; }, { passive: true });
+}
+</script>

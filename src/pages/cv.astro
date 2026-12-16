@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile } from '../data/site';
+---
+<Base page="cv" title="CV">
+  <div class="wrap lp">
+    <p class="role kick rise">Raffaele Mastrorocco · Leiden University</p>
+    <h1 class="big rise" style="animation-delay:60ms">Curriculum<br />vitae</h1>
+    <article class="reveal sq">
+      <div class="row"><h2 class="name"><span class="up num">N° 01</span>CV (PDF)</h2></div>
+      <div class="panel cvp">
+        <a class="cvbtn" href={profile.cv}>Open the CV ↗</a>
+        <a class="cvbtn ghost" href={profile.cvDownload}>Download PDF ↓</a>
+      </div>
+    </article>
+  </div>
+</Base>
+<style>
+.cvp{display:flex;flex-wrap:wrap;gap:12px}
+.cvbtn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;background:var(--paper);color:var(--g)!important;text-decoration:none;font-weight:600;font-size:17px;transition:opacity .2s}
+.cvbtn:hover{opacity:.85}
+.cvbtn.ghost{background:none;color:var(--paper)!important;outline:1.5px solid var(--paper);outline-offset:-1.5px}
+</style>

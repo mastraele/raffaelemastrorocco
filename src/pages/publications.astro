@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { publications } from '../data/site';
+
+// Stesso ordine del sito attuale
+const groups = [
+  ['Journal article', 'Journal articles'],
+  ['Work in progress', 'Working papers'],
+  ['Book chapter', 'Book chapters'],
+  ['Policy & outreach', 'Public and policy outreach'],
+] as const;
+const bold = (a = '') => a.replace(/Mastrorocco, R\./g, '<b>Mastrorocco, R.</b>');
+---
+<Base page="publications" title="Publications">
+  <div class="wrap lp">
+    <p class="role kick rise">Journal articles, working papers, book chapters and policy writing</p>
+    <h1 class="big rise" style="animation-delay:60ms">Publications</h1>
+
+    {groups.map(([type, label], gi) => {
+      const items = publications.filter((p) => p.type === type);
+      return (
+        <article class={`reveal sq${gi % 2 ? ' lt' : ''}`}>
+          <div class="row"><h2 class="name"><span class="up num">N° {String(gi + 1).padStart(2, '0')}</span>{label}</h2><span class="cnt">{items.length}</span></div>
+          <div class="panel">
+            <ul class="pubs">
+              {items.map((p) => (
+                <li>
+                  {(p.year || p.note || p.oa) && <span class="up kick-k">{[p.year, p.note, p.oa && 'Open access'].filter(Boolean).join(' · ')}</span>}
+                  <h3>{p.title}</h3>
+                  {(p.authors || p.venue) && <p class="cite"><span set:html={bold(p.authors)} />{p.authors && p.venue && ' — '}{p.venue && <i>{p.venue}</i>}</p>}
+                  {p.url && <a class="up go" href={p.url}>{p.url.includes('doi.org') ? 'DOI' : 'Read'} ↗</a>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</Base>

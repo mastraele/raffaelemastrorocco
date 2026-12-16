@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+interface Props { page: string; label: string; title: string }
+const { page, label, title } = Astro.props;
+---
+<Base page={page} title={label}>
+  <div class="wrap pg">
+    <div class="col">
+      <span class="up lab rise">{label}</span>
+      <h1 class="ttl rise" style="animation-delay:60ms" set:html={title} />
+      <div class="body rise" style="animation-delay:140ms"><slot /></div>
+    </div>
+  </div>
+</Base>
+<style is:global>
+.pg{padding-top:clamp(32px,6vw,72px);display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr)}
+.pg .col{grid-column:2}
+@media(max-width:860px){.pg{grid-template-columns:1fr}.pg .col{grid-column:1}}
+.pg .lab{color:var(--g)}
+.pg .ttl{font-weight:800;letter-spacing:-.05em;line-height:.88;color:var(--g);font-size:clamp(48px,7vw,96px);margin:6px 0 28px}
+.pg .body{max-width:62ch;font-size:17px}
+.pg .body p{margin:0 0 1em}
+.items{list-style:none;padding:0;margin:0;border-top:2px solid var(--g)}
+.items li{padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--g) 25%,transparent);display:grid;gap:4px}
+.items .k{color:var(--g)}
+.items .t{font-weight:600;font-size:19px;line-height:1.25;color:var(--g)}
+.items .t a{text-decoration:none}.items .t a:hover{text-decoration:underline}
+.items .s{font-size:15px;opacity:.8}
+.pg h2{font-weight:800;text-transform:uppercase;letter-spacing:-.03em;color:var(--g);font-size:26px;margin:44px 0 12px}
+.pg .links{display:flex;flex-wrap:wrap;gap:8px 20px}
+.pg .links a{font-weight:600}
+</style>

@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { teaching, talks } from '../data/site';
+
+const boxes = [
+  { label: 'Teaching experience', items: teaching.map((t) => ({ k: `${t.when} · ${t.level}`, t: t.title, c: `${t.where}. ${t.role}` })) },
+  { label: 'Invited talks and seminars', items: talks.map((t) => ({ k: `${t.date} · ${t.kind}`, t: t.title, c: t.where, url: t.url })) },
+];
+---
+<Base page="teaching" title="Teaching">
+  <div class="wrap lp">
+    <p class="role kick rise">Courses, seminars and invited talks</p>
+    <h1 class="big rise" style="animation-delay:60ms">Teaching</h1>
+
+    {boxes.map((b, i) => (
+      <article class={`reveal sq${i % 2 ? ' lt' : ''}`}>
+        <div class="row"><h2 class="name"><span class="up num">N° {String(i + 1).padStart(2, '0')}</span>{b.label}</h2><span class="cnt">{b.items.length}</span></div>
+        <div class="panel">
+          <ul class="pubs">
+            {b.items.map((it) => (
+              <li>
+                <span class="up kick-k">{it.k}</span>
+                <h3>{it.t}</h3>
+                <p class="cite">{it.c}</p>
+                {it.url && <a class="up go" href={it.url}>Programme ↗</a>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </article>
+    ))}
+  </div>
+</Base>
