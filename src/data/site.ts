@@ -70,6 +70,7 @@ export type Pub = {
 };
 
 export const publications: Pub[] = [
+  { type: 'Journal article', year: 2026, authors: 'Zimmermann, L., & Mastrorocco, R.', title: 'Beyond rejection and renegotiation: How the far right shapes international organizations', venue: 'Politics, OnlineFirst', url: 'https://doi.org/10.1177/02633957261512393', oa: true },
   { type: 'Journal article', year: 2026, authors: 'Hofmann, S. C., Mastrorocco, R., & Prokhorova, A.', title: 'Ad hoc coalitions across time: Shaping international cooperation amid political rivalry', venue: 'Review of International Studies, 1–22', url: 'https://doi.org/10.1017/S0260210526101995', oa: true },
   { type: 'Journal article', year: 2026, authors: 'Mastrorocco, R.', title: 'Politics defying threats: how political entrepreneurs reconfigure national security agendas', venue: 'Journal of International Relations and Development, 29(15)', url: 'https://doi.org/10.1057/s41268-026-00379-8', oa: true },
   { type: 'Journal article', year: 2025, authors: 'Mastrorocco, R.', title: 'What kind of vision(s)? The far-right and European security', venue: 'International Politics, 62, 1058–1069', url: 'https://doi.org/10.1057/s41311-024-00642-0' },
@@ -78,7 +79,6 @@ export const publications: Pub[] = [
   { type: 'Policy & outreach', year: 2024, authors: 'Mastrorocco, R., & Bonomi, M.', title: 'Reforming by Hope, Will or Necessity? EU Integration in Times of Enlargement', venue: 'IAI Commentaries 24|64, Istituto Affari Internazionali', url: 'https://www.iai.it/it/pubblicazioni/c05/reforming-hope-will-or-necessity' },
   { type: 'Policy & outreach', year: 2024, authors: 'Mastrorocco, R., & Bonomi, M.', title: 'Negotiating EU Enlargement: Scenarios for Future Integration', venue: 'IAI Papers, Istituto Affari Internazionali', url: 'https://www.iai.it/it/pubblicazioni/c09/negotiating-eu-enlargement-scenarios-future-integration' },
   { type: 'Policy & outreach', year: 2020, authors: 'Mastrorocco, R.', title: 'Allargamento dell’UE: un’opportunità di riscatto per l’Italia', venue: 'Policy Commentary, European Council on Foreign Relations', url: 'https://ecfr.eu/it/article/allargamento_dellue_unopportunita_di_riscatto_per_litalia/' },
-  { type: 'Work in progress', authors: 'With Lisbeth Zimmermann (co-ed.)', title: 'The International Politics of the Far Right', note: 'Under review' },
   { type: 'Work in progress', title: 'Far-Right Politics in Security Organizations: Italy in the EU and NATO' },
   { type: 'Work in progress', title: 'Normalization of Far-Right Preferences in Foreign and Security Policy', note: 'Provisional title' },
 ];
