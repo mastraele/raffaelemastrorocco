@@ -79,7 +79,6 @@ export const publications: Pub[] = [
   { type: 'Policy & outreach', year: 2024, authors: 'Mastrorocco, R., & Bonomi, M.', title: 'Reforming by Hope, Will or Necessity? EU Integration in Times of Enlargement', venue: 'IAI Commentaries 24|64, Istituto Affari Internazionali', url: 'https://www.iai.it/it/pubblicazioni/c05/reforming-hope-will-or-necessity' },
   { type: 'Policy & outreach', year: 2024, authors: 'Mastrorocco, R., & Bonomi, M.', title: 'Negotiating EU Enlargement: Scenarios for Future Integration', venue: 'IAI Papers, Istituto Affari Internazionali', url: 'https://www.iai.it/it/pubblicazioni/c09/negotiating-eu-enlargement-scenarios-future-integration' },
   { type: 'Policy & outreach', year: 2020, authors: 'Mastrorocco, R.', title: 'Allargamento dell’UE: un’opportunità di riscatto per l’Italia', venue: 'Policy Commentary, European Council on Foreign Relations', url: 'https://ecfr.eu/it/article/allargamento_dellue_unopportunita_di_riscatto_per_litalia/' },
-  { type: 'Work in progress', authors: 'With Lisbeth Zimmermann (co-ed.)', title: 'The International Politics of the Far Right', note: 'Under review' },
   { type: 'Work in progress', title: 'Far-Right Politics in Security Organizations: Italy in the EU and NATO' },
   { type: 'Work in progress', title: 'Normalization of Far-Right Preferences in Foreign and Security Policy', note: 'Provisional title' },
 ];
