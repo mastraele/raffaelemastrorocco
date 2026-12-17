@@ -70,6 +70,7 @@ export type Pub = {
 };
 
 export const publications: Pub[] = [
+  { type: 'Journal article', year: 2026, authors: 'Zimmermann, L., & Mastrorocco, R.', title: 'Beyond rejection and renegotiation: How the far right shapes international organizations', venue: 'Politics, OnlineFirst', url: 'https://doi.org/10.1177/02633957261512393', oa: true },
   { type: 'Journal article', year: 2026, authors: 'Hofmann, S. C., Mastrorocco, R., & Prokhorova, A.', title: 'Ad hoc coalitions across time: Shaping international cooperation amid political rivalry', venue: 'Review of International Studies, 1–22', url: 'https://doi.org/10.1017/S0260210526101995', oa: true },
   { type: 'Journal article', year: 2026, authors: 'Mastrorocco, R.', title: 'Politics defying threats: how political entrepreneurs reconfigure national security agendas', venue: 'Journal of International Relations and Development, 29(15)', url: 'https://doi.org/10.1057/s41268-026-00379-8', oa: true },
   { type: 'Journal article', year: 2025, authors: 'Mastrorocco, R.', title: 'What kind of vision(s)? The far-right and European security', venue: 'International Politics, 62, 1058–1069', url: 'https://doi.org/10.1057/s41311-024-00642-0' },
